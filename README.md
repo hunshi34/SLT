@@ -16,7 +16,7 @@ Explicit chain-of-thought (CoT) makes LLMs reason better but is expensive: every
 
 ## What is in this repository
 
-This release contains the **inference / evaluation code** for SLT and for Latent-GRPO-SLT ([`latent_grpo_slt/`](latent_grpo_slt), SLT's gate inside Latent-GRPO). Training code will follow.
+This release contains the **inference / evaluation code** for SLT and for Latent-GRPO-SLT ([`latent_grpo_slt/`](latent_grpo_slt), SLT's gate inside Latent-GRPO). The SFT and RL training code of Latent-GRPO-SLT is in [`latent_grpo_slt/train/`](latent_grpo_slt/train); training code for SLT will follow.
 
 ```
 eval_vllm.py         evaluation entry point (greedy decoding, deterministic gate)
