@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selective Latent Thinking (SLT)</title>
+<meta name="description" content="SLT lets a language model decide, span by span, whether to reason in latent space or write the step out. ICLR 2027.">
+<meta property="og:title" content="Selective Latent Thinking: Adaptive Compression of LLM Reasoning Chains">
+<meta property="og:description" content="What a model compresses matters more than how. SLT compresses the spans it can afford to lose and writes out the rest. ICLR 2027.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/social.png">
+<meta name="citation_title" content="Selective Latent Thinking: Adaptive Compression of LLM Reasoning Chains">
+<meta name="citation_author" content="Xie, Hui"><meta name="citation_author" content="Liu, Jie"><meta name="citation_author" content="Qiao, Ziyue"><meta name="citation_author" content="Vanschoren, Joaquin">
+<meta name="citation_publication_date" content="2027"><meta name="citation_arxiv_id" content="2605.25745">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='9' width='8' height='14' rx='2.5' fill='%234a63b8'/%3E%3Crect x='12' y='9' width='8' height='14' rx='2.5' fill='%232b8a57'/%3E%3Crect x='22' y='9' width='8' height='14' rx='2.5' fill='%234a63b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="wrap masthead">
+  <p class="venue">ICLR 2027</p>
+  <h1>Selective Latent Thinking</h1>
+  <p class="subtitle">Adaptive Compression of LLM Reasoning Chains</p>
+  <p class="authors">
+    <span>Hui Xie<sup>1,*</sup></span>
+    <span><a href="https://jliu4ai.github.io/">Jie Liu</a><sup>1,*,†</sup></span>
+    <span>Ziyue Qiao<sup>2</sup></span>
+    <span>Joaquin Vanschoren<sup>1</sup></span>
+  </p>
+  <p class="affil"><span><sup>1</sup>Eindhoven University of Technology</span> <span><sup>2</sup>Great Bay University</span></p>
+  <p class="affil"><span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding author</span></p>
+  <nav class="links" aria-label="Paper resources">
+    <a class="btn solid" href="https://arxiv.org/abs/2605.25745">Paper</a>
+    <a class="btn" href="https://github.com/hunshi34/SLT">Code</a>
+    <a class="btn" href="#cite">Cite</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap demo" aria-labelledby="demo-h">
+  <div class="demo-head">
+    <h2 id="demo-h">Compress only what can be compressed</h2>
+    <div class="seg" role="group" aria-label="Reasoning mode">
+      <button type="button" data-mode="cot" aria-pressed="false">Explicit CoT</button>
+      <button type="button" data-mode="slt" aria-pressed="true">SLT</button>
+    </div>
+  </div>
+  <p class="question">Christina is planning a birthday party and needs .75 gift bags per invited guest, because 1/4 of attendees don't show up. She invited 16 friends. Gift bags are $2 each. How much will she spend?</p>
+  <div class="trace" id="trace" data-mode="slt"></div>
+  <p class="demo-foot"><span id="count" aria-live="polite"></span><span class="key"><i class="k-exp"></i>written out</span><span class="key"><i class="k-lat"></i>one latent vector</span></p>
+</section>
+
+<section class="wrap prose" aria-labelledby="abs-h">
+  <h2 id="abs-h">What matters is what you choose to compress</h2>
+  <p>Chain-of-thought makes language models reason better, and every step of it is a token that has to be decoded. Latent reasoning shortens the chain by thinking in vectors, but it usually treats the whole chain as equally compressible. Exact values then get squeezed into a vector along with the filler around them, and accuracy falls.</p>
+  <p><strong>Selective latent thinking makes that choice span by span.</strong> Predictable stretches become a single latent vector, and steps that need precision are written out as ordinary text inside the same chain. On Llama-3.2-1B this removes 58.4% of the reasoning length for a 2.8-point drop in accuracy.</p>
+</section>
+
+<section class="wrap" aria-labelledby="which-h">
+  <h2 id="which-h">Same compressor, different choice, different outcome</h2>
+  <div class="pair">
+    <div>
+      <h3>Keep the numbers, keep the accuracy</h3>
+      <p>With one fixed compressor, compressing arbitrary spans ruins hard arithmetic. Leaving the numbers written out recovers nearly all of it.</p>
+      <div class="bars" data-max="60">
+        <div><span>Explicit CoT</span><b style="--v:54.70"></b><em>54.7%</em></div>
+        <div><span>Compress random spans</span><b style="--v:17.29"></b><em>17.3%</em></div>
+        <div class="on"><span>Compress all but numbers</span><b style="--v:51.80"></b><em>51.8%</em></div>
+      </div>
+      <p class="fine">Qwen3-4B, accuracy on GSM-Hard.</p>
+    </div>
+    <div>
+      <h3>The choice can be learned</h3>
+      <p>A small gate learns which spans are safe. Among equally predictable spans and at nearly the same budget, compressing the ones it rejects costs far more than compressing the ones it accepts.</p>
+      <div class="bars" data-max="60">
+        <div><span>Nothing compressed</span><b style="--v:54.50"></b><em>54.5%</em></div>
+        <div><span>Spans the gate rejects</span><b style="--v:24.00"></b><em>24.0%</em></div>
+        <div class="on"><span>Spans the gate accepts</span><b style="--v:42.00"></b><em>42.0%</em></div>
+      </div>
+      <p class="fine">Qwen3-4B after reinforcement learning, first 200 GSM-Hard questions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="gen-h">
+  <h2 id="gen-h">Being selective helps other latent models too</h2>
+  <p class="lead">The idea is not tied to one architecture. Letting two existing latent-reasoning models choose what to compress improves both.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results of adding SLT to other latent reasoning models">
+  <table class="small">
+    <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Reasoning length</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Latent-SFT</th><td>50.46%</td><td>12.22</td></tr>
+      <tr class="ours"><th scope="row">Latent-SFT + SLT</th><td>53.09%</td><td>12.22</td></tr>
+      <tr class="gap"><th scope="row">Latent-GRPO</th><td>58.32%</td><td>13.65</td></tr>
+      <tr class="ours"><th scope="row">Latent-GRPO + SLT</th><td>63.91%</td><td>11.88</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fine">Llama-3.2-1B-Instruct trained on GSM8k-Aug, average over the four benchmarks.</p>
+</section>
+
+<section class="wrap" aria-labelledby="res-h">
+  <h2 id="res-h">Accuracy against reasoning length</h2>
+  <p class="lead">Average over GSM8k, GSM-Hard, SVAMP and MultiArith. Up and to the left is better.</p>
+  <div class="charts">
+    <figure><figcaption>Llama-3.2-1B</figcaption><div class="chart" id="chart-llama"></div></figure>
+    <figure><figcaption>Qwen3-4B</figcaption><div class="chart" id="chart-qwen"></div></figure>
+  </div>
+  <p class="note">With Llama-3.2-1B, SLT is 22.7 points more accurate than CoLaR-2 and uses a shorter chain. With Qwen3-4B it is 17.3 points ahead of RoT at about the same length, and within a point of TokenSkip with a chain 17% shorter. In wall-clock terms, SLT raises throughput 1.6–1.7× over explicit CoT, including the cost of the decoder and compressor.</p>
+  <details>
+    <summary>Results on each benchmark</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results on each benchmark"><table id="full"></table></div>
+    <p class="fine">Each cell is accuracy (%) / average reasoning length in tokens. SLT (SFT) is the model before reinforcement learning. RoT numbers are from the RoT paper.</p>
+  </details>
+</section>
+
+<section class="wrap" aria-labelledby="method-h">
+  <h2 id="method-h">One way to build it</h2>
+  <p class="lead">A light decoder drafts the next few tokens, a confidence gate keeps the longest prefix it trusts, and that prefix is compressed into one latent vector. If nothing is trusted, the model writes the next token out.</p>
+  <figure class="plate">
+    <a href="assets/method.png" aria-label="Open the method figure at full size"><img src="assets/method.png" width="2600" height="1430" loading="lazy" alt="Overview of SLT. Panel a: one inference step, in which the feature decoder drafts tokens, the confidence gate accepts the longest reliable prefix, and the compressor turns it into one latent token. Panels b to d: the three training stages."></a>
+    <figcaption>Training runs in three stages: learn to compress spans, learn which drafted steps are reliable, then optimize the whole trajectory with reinforcement learning that rewards correct answers reached in fewer steps.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="cite" aria-labelledby="cite-h">
+  <div class="demo-head"><h2 id="cite-h">Cite</h2><button type="button" class="btn" id="copy">Copy BibTeX</button></div>
+  <pre id="bib" tabindex="0">@inproceedings{xie2027selective,
+  title     = {Selective Latent Thinking: Adaptive Compression of {LLM} Reasoning Chains},
+  author    = {Xie, Hui and Liu, Jie and Qiao, Ziyue and Vanschoren, Joaquin},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
+</section>
+</main>
+<footer class="wrap"><p>The trace at the top is the worked example from the paper. Numbers come from the paper's tables.</p></footer>
+<script src="page.js"></script>
+</body>
+</html>
