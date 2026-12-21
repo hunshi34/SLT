@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="1" y="1" width="898" height="418" rx="16" fill="#ffffff" stroke="#e0e5e0" stroke-width="2"/>
+<text x="28" y="36" fill="#3d4741" font-size="15.5" font-style="italic">Christina is planning a birthday party and needs .75 gift bags per invited guest, because</text>
+<text x="28" y="58" fill="#3d4741" font-size="15.5" font-style="italic">1/4 of attendees don&#x27;t show up. She invited 16 friends. Gift bags are $2 each. How much will she spend?</text>
+<text x="28" y="106" fill="#141a17" font-size="17" font-weight="700">Explicit CoT<tspan fill="#6a756f" font-weight="500" font-size="15">  ·  25 decoding steps</tspan></text>
+<rect x="28.0" y="117" width="158.2" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="33.0" y="122" width="47.2" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="56.6" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">She</text>
+<rect x="84.2" y="122" width="65.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="116.7" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">needs</text>
+<rect x="153.2" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="167.2" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">␣</text>
+<rect x="191.2" y="122" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="205.2" y="146.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">1</text>
+<rect x="224.2" y="117" width="71.2" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="229.2" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="243.2" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">6</text>
+<rect x="261.2" y="122" width="29.2" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="275.8" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">*.</text>
+<rect x="300.4" y="117" width="102.0" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="305.4" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="319.4" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">7</text>
+<rect x="337.4" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="351.4" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">5</text>
+<rect x="369.4" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="383.4" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">=</text>
+<rect x="407.4" y="122" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="421.4" y="146.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">1</text>
+<rect x="440.4" y="122" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="454.4" y="146.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">2</text>
+<rect x="473.4" y="117" width="125.2" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="478.4" y="122" width="55.6" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="506.2" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">gift</text>
+<rect x="538.0" y="122" width="55.6" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="565.8" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">bags</text>
+<rect x="603.6" y="117" width="258.6" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="608.6" y="122" width="37.8" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="627.5" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">So</text>
+<rect x="650.4" y="122" width="46.2" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="673.5" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">she</text>
+<rect x="700.6" y="122" width="55.6" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="728.4" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">will</text>
+<rect x="760.2" y="122" width="65.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="792.7" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">spend</text>
+<rect x="829.2" y="122" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="843.2" y="146.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">␣</text>
+<rect x="28.0" y="167" width="134.0" height="46" rx="11" fill="#e3f5ea" stroke="#7fc49a" stroke-width="1.5"/>
+<rect x="33.0" y="172" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="47.0" y="196.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">1</text>
+<rect x="65.0" y="172" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="79.0" y="196.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">2</text>
+<rect x="97.0" y="172" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="111.0" y="196.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">*</text>
+<rect x="129.0" y="172" width="28.0" height="36" rx="7" fill="#c9ecd6" stroke="none"/><text x="143.0" y="196.0" text-anchor="middle" fill="#17643c" font-size="16" font-weight="600">2</text>
+<rect x="167.0" y="172" width="36.8" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="185.4" y="196.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">=$</text>
+<rect x="208.8" y="172" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="222.8" y="196.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">2</text>
+<rect x="241.8" y="172" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="255.8" y="196.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">4</text>
+<line x1="28" x2="872" y1="230" y2="230" stroke="#e6ebe7"/>
+<text x="28" y="264" fill="#17804c" font-size="17" font-weight="700">SLT<tspan fill="#6a756f" font-weight="500" font-size="15">  ·  12 decoding steps</tspan></text>
+<rect x="28.0" y="280" width="127.7" height="36" rx="18" fill="#22a05f"/>
+<rect x="42.0" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="47.5" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="53.0" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="58.5" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="64.0" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="74.0" y="304" fill="#ffffff" font-size="15.5" font-weight="600">She needs</text>
+<rect x="160.7" y="280" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="174.7" y="304.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">1</text>
+<rect x="193.7" y="280" width="69.6" height="36" rx="18" fill="#22a05f"/>
+<rect x="207.7" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="213.2" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="218.7" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="224.2" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="229.7" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="239.7" y="304" fill="#ffffff" font-size="15.5" font-weight="600">6*.</text>
+<rect x="268.3" y="280" width="76.8" height="36" rx="18" fill="#22a05f"/>
+<rect x="282.3" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="287.8" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="293.3" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="298.8" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="304.3" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="314.3" y="304" fill="#ffffff" font-size="15.5" font-weight="600">75=</text>
+<rect x="350.1" y="280" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="364.1" y="304.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">1</text>
+<rect x="383.1" y="280" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="397.1" y="304.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">2</text>
+<rect x="416.1" y="280" width="126.8" height="36" rx="18" fill="#22a05f"/>
+<rect x="430.1" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="435.6" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="441.1" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="446.6" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="452.1" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="462.1" y="304" fill="#ffffff" font-size="15.5" font-weight="600">gift bags</text>
+<rect x="547.8" y="280" width="191.9" height="36" rx="18" fill="#22a05f"/>
+<rect x="561.8" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="567.3" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="572.8" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="578.3" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="583.8" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="593.8" y="304" fill="#ffffff" font-size="15.5" font-weight="600">So she will spend</text>
+<rect x="744.8" y="280" width="82.1" height="36" rx="18" fill="#22a05f"/>
+<rect x="758.8" y="293.0" width="3.2" height="10" rx="1.6" fill="#eafff2"/>
+<rect x="764.3" y="290.0" width="3.2" height="16" rx="1.6" fill="#eafff2"/>
+<rect x="769.8" y="294.0" width="3.2" height="8" rx="1.6" fill="#eafff2"/>
+<rect x="775.3" y="291.0" width="3.2" height="14" rx="1.6" fill="#eafff2"/>
+<rect x="780.8" y="292.5" width="3.2" height="11" rx="1.6" fill="#eafff2"/>
+<text x="790.8" y="304" fill="#ffffff" font-size="15.5" font-weight="600">12*2</text>
+<rect x="831.9" y="280" width="36.8" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="850.3" y="304.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">=$</text>
+<rect x="28.0" y="330" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="42.0" y="354.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">2</text>
+<rect x="61.0" y="330" width="28.0" height="36" rx="7" fill="#e8edfb" stroke="#b3c1ec"/><text x="75.0" y="354.0" text-anchor="middle" fill="#33498f" font-size="16" font-weight="600">4</text>
+<rect x="28" y="383" width="16" height="16" rx="4" fill="#e8edfb" stroke="#b3c1ec"/><text x="52" y="396" fill="#56625b" font-size="14">written token</text>
+<rect x="168" y="383" width="16" height="16" rx="4" fill="#c9ecd6" stroke="#7fc49a"/><text x="192" y="396" fill="#56625b" font-size="14">span SLT can compress</text>
+<rect x="368" y="383" width="30" height="16" rx="8" fill="#22a05f"/><text x="406" y="396" fill="#56625b" font-size="14">the span folded into one latent vector</text>
+</svg>
