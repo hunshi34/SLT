@@ -1,17 +1,26 @@
 // ---- worked example (paper): arrays = spans SLT replaces with one latent vector, strings = tokens it writes out
 const TRACE = [["She"," needs"," "],"1",["6","*."],["7","5","="],"1","2",[" gift"," bags"],[" So"," she"," will"," spend"," "],["1","2","*","2"],"=$","2","4"];
-const trace = document.getElementById("trace"), count = document.getElementById("count");
+const trace = document.getElementById("trace");
 const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; };
 const vis = s => s.trim() === "" ? "␣" : s.trim();
+const TOTAL = TRACE.reduce((a, x) => a + (typeof x === "string" ? 1 : x.length), 0), FOLDED = TRACE.length;
+document.getElementById("n-cot").textContent = TOTAL + " steps";
+document.getElementById("n-slt").textContent = FOLDED + " steps";
+document.getElementById("m-slt").style.width = (FOLDED / TOTAL * 100) + "%";
 function draw(mode) {
-  trace.dataset.mode = mode; trace.replaceChildren(); let n = 0;
-  for (const x of TRACE) {
-    if (typeof x === "string") { trace.append(el("span", "tok", x)); n++; continue; }
-    const s = el("span", "span"), r = el("span", "row"); x.forEach(t => r.append(el("span", "tok", vis(t))));
-    const l = el("span", "lat", "z"); l.setAttribute("aria-label", "latent vector standing for: " + x.join("").trim());
-    s.append(r, l, el("span", "was", x.join("").trim())); trace.append(s); n += mode === "slt" ? 1 : x.length;
-  }
-  count.textContent = mode === "slt" ? `${n} steps instead of ${TRACE.reduce((a, x) => a + (typeof x === "string" ? 1 : x.length), 0)}` : `${n} steps, every token written out`;
+  trace.dataset.mode = mode; trace.replaceChildren();
+  TRACE.forEach((x, i) => {
+    let node;
+    if (typeof x === "string") node = el("span", "tok", vis(x));
+    else if (mode === "cot") { node = el("span", "grp"); x.forEach(t => node.append(el("span", "tok", vis(t)))); }
+    else {
+      const was = x.join("").trim(); node = el("span", "vec"); node.tabIndex = 0;
+      node.setAttribute("aria-label", "one latent vector standing for: " + was);
+      const bars = el("span", "bars-ic"); [9, 15, 7, 13, 10].forEach(h => { const b = el("i"); b.style.height = h + "px"; bars.append(b); });
+      node.append(bars, el("span", "was", was));
+    }
+    node.style.animationDelay = (i * 22) + "ms"; trace.append(node);
+  });
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
 }
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => draw(b.dataset.mode)));
@@ -56,8 +65,8 @@ function scatter(id, model, y0, y1) {
   for (const [n, ...c] of T[model].filter(r => r[0] !== "SLT (SFT)").sort((a, b) => (a[0] === "SLT") - (b[0] === "SLT"))) {
     const [a, l] = c[4], px = x(l), py = y(a), ours = n === "SLT", side = (SIDE[model] || {})[n] || "right";
     const g = sv(s, "g", { tabindex: 0, class: ours ? "ours" : "", role: "img", "aria-label": `${n}: ${a}% accuracy, ${l} tokens` });
-    sv(g, "circle", { cx: px, cy: py, r: 22, fill: "transparent" }); sv(g, "circle", { class: "pt", cx: px, cy: py, r: ours ? 8.5 : 6 });
-    const pos = side === "left" ? [px - 13, py + 5, "end"] : side === "below" ? [Math.max(px, m.l + 2), py + 23, px < m.l + 20 ? "start" : "middle"] : [px + 13, py + 5, "start"];
+    sv(g, "circle", { cx: px, cy: py, r: 22, fill: "transparent" }); if (ours) sv(g, "circle", { class: "halo", cx: px, cy: py, r: 18 }); sv(g, "circle", { class: "pt", cx: px, cy: py, r: ours ? 9 : 6 });
+    const pos = side === "left" ? [px - (ours ? 24 : 13), py + 5, "end"] : side === "below" ? [Math.max(px, m.l + 2), py + 23, px < m.l + 20 ? "start" : "middle"] : [px + (ours ? 24 : 13), py + 5, "start"];
     sv(g, "text", { class: "lab", x: pos[0], y: pos[1], "text-anchor": pos[2] }, n);
     const show = () => { tip.textContent = `${n}: ${a}%, ${l} tokens`; tip.style.left = Math.min(Math.max(px, 95), W - 95) + "px"; tip.style.top = py + "px"; tip.classList.add("show"); }, hide = () => tip.classList.remove("show");
     g.addEventListener("pointerenter", show); g.addEventListener("pointerleave", hide); g.addEventListener("focus", show); g.addEventListener("blur", hide);
