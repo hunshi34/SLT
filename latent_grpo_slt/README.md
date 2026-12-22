@@ -18,14 +18,14 @@ This clones Latent-GRPO at `c0994fb`, copies `overlay/` over it, and installs th
 LG=/path/to/workdir/Latent-GRPO MODEL=/path/to/policy HEADS=/path/to/heads DATA=/path/to/data GPUS=0 bash eval.sh
 ```
 
-- `MODEL`: the RL policy (HF format); `HEADS`: directory with `routed_head.pt` and `gate_head.pt`.
+- `MODEL`: the RL policy (HF format); `HEADS`: directory with `routed_head.pt` and `gate_head.pt`. The released checkpoint has both: `hf download xiiiiiihuiiiii/Latent-GRPO-SLT-Llama-3.2-1B-GSM8K-Aug --local-dir ckpt`, then `MODEL=ckpt HEADS=ckpt/heads` ([model page](https://huggingface.co/xiiiiiihuiiiii/Latent-GRPO-SLT-Llama-3.2-1B-GSM8K-Aug)).
 - `DATA`: the four test files (`GSM8k-Aug-test.jsonl`, `GSM8k-Hard-test.jsonl`, `Svamp-test.jsonl`, `Multiarith-test.jsonl`) from [DJCheng/Latent-Reasoning-Data](https://huggingface.co/datasets/DJCheng/Latent-Reasoning-Data).
 - Protocol of Latent-GRPO: up to 128 new tokens, temperature 0.6, top-p 0.95, top-10 latent mixture, average over 5 runs. Attention runs on the Triton backend (`SGLANG_IS_FLASHINFER_AVAILABLE=false`).
 - The reported length is the number of thinking steps before `</think>` (latent and explicit steps each count once; `</think>` and the answer are not counted), averaged over non-truncated samples.
 
 ## Training
 
-Model weights are not released; the two training stages below reproduce the policy from the Llama-3.2-1B-Instruct base model. Both stages use the paper's setting: GSM8k-Aug, latent mixture of top-10 tokens, segment lengths k in {1, 2, 3}.
+The two training stages below reproduce the released policy from the Llama-3.2-1B-Instruct base model. Both stages use the paper's setting: GSM8k-Aug, latent mixture of top-10 tokens, segment lengths k in {1, 2, 3}.
 
 ```bash
 bash install.sh /path/to/workdir python3.11            # inference environment (see Setup)

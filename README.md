@@ -76,6 +76,17 @@ Accuracy (%) / reasoning length, as reported in the paper (gate threshold 0.0).
 
 Comparisons with explicit CoT, Coconut, CoLaR, RoT and TokenSkip are on the [project page](https://hunshi34.github.io/SLT/#results).
 
+## Checkpoints
+
+| Model | Training data | Hugging Face | `MAXN` |
+|---|---|---|:---:|
+| Llama-3.2-1B, SLT-RL | GSM8k-Aug | [SLT-Llama-3.2-1B-GSM8K-Aug](https://huggingface.co/xiiiiiihuiiiii/SLT-Llama-3.2-1B-GSM8K-Aug) | 7 |
+| Llama-3.2-1B, SLT-RL | GSM8k-Aug-NL | [SLT-Llama-3.2-1B-GSM8K-Aug-NL](https://huggingface.co/xiiiiiihuiiiii/SLT-Llama-3.2-1B-GSM8K-Aug-NL) | 7 |
+| Qwen3-4B, SLT-RL | GSM8k-Aug-NL | [SLT-Qwen3-4B-GSM8K-Aug-NL](https://huggingface.co/xiiiiiihuiiiii/SLT-Qwen3-4B-GSM8K-Aug-NL) | 5 |
+| Llama-3.2-1B, Latent-GRPO-SLT | GSM8k-Aug | [Latent-GRPO-SLT-Llama-3.2-1B-GSM8K-Aug](https://huggingface.co/xiiiiiihuiiiii/Latent-GRPO-SLT-Llama-3.2-1B-GSM8K-Aug) | – |
+
+The Latent-GRPO-SLT checkpoint runs with the code in [`latent_grpo_slt/`](latent_grpo_slt).
+
 ## Installation
 
 Tested with Python 3.10 and CUDA 12.8.
@@ -98,13 +109,14 @@ CKPT/
 ```
 
 ```bash
-CKPT=/path/to/ckpt TOKENIZER=/path/to/base_model MAXN=7 GPUS=0,1 bash scripts/eval.sh
+hf download xiiiiiihuiiiii/SLT-Llama-3.2-1B-GSM8K-Aug --local-dir ckpt
+CKPT=ckpt MAXN=7 GPUS=0,1 bash scripts/eval.sh
 ```
 
 | Variable | Meaning |
 |---|---|
 | `CKPT` | checkpoint directory (layout above) |
-| `TOKENIZER` | directory with the tokenizer and chat template (RL checkpoints do not store one) |
+| `TOKENIZER` | optional directory with the tokenizer and chat template, for checkpoints that do not include one (the Hugging Face checkpoints do) |
 | `MAXN` | maximum span length the compressor was trained with (7 for Llama-3.2-1B, 5 for Qwen3-4B) |
 | `GPUS` | GPUs to use; the test sets are split across them |
 | `THR` | gate threshold, default `0.0` (used for the results above) |
@@ -116,7 +128,7 @@ The Llama-3.2-1B chat template inserts the current date into the system prompt, 
 
 ## Repository
 
-This release contains the inference and evaluation code for SLT and for Latent-GRPO-SLT ([`latent_grpo_slt/`](latent_grpo_slt), SLT's gate inside Latent-GRPO). The SFT and RL training code of Latent-GRPO-SLT is in [`latent_grpo_slt/train/`](latent_grpo_slt/train); training code for SLT will follow. Model checkpoints will be released on Hugging Face.
+This release contains the inference and evaluation code for SLT and for Latent-GRPO-SLT ([`latent_grpo_slt/`](latent_grpo_slt), SLT's gate inside Latent-GRPO). The SFT and RL training code of Latent-GRPO-SLT is in [`latent_grpo_slt/train/`](latent_grpo_slt/train); training code for SLT will follow. Model checkpoints are on Hugging Face (see [Checkpoints](#checkpoints)).
 
 ```
 eval_vllm.py         evaluation entry point (greedy decoding, deterministic gate)
